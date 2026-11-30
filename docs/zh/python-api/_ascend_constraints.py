@@ -212,6 +212,10 @@ CONSTRAINTS = {
     "triton.language.cast": {
         "constraints": [
             "DataType: Ascend A2/A3 does not support fp64, fp8e4, fp8e5, uint16, uint32, uint64 (hardware limitation).",
+            "Ascend 950 支持 HiFloat8 与 FP32、FP16、BF16、FP8 E4M3 和 FP8 E5M2 张量之间的转换。",
+            "转入 HiFloat8 时，参数 ``fp_downcast_rounding`` 支持 ``rta`` "
+            "（默认，Round to Nearest, Ties Away from Zero）和 ``hybrid`` （混合舍入）。"
+            "从 HiFloat8 转出时，省略此参数。",
         ],
         "example":
         "triton.language.cast",
@@ -307,6 +311,11 @@ CONSTRAINTS = {
     "triton.language.div_rn": {
         "constraints": [],
         "example": "triton.language.div_rn",
+    },
+    "triton.language.dot": {
+        "constraints": [
+            "Ascend 950 支持两个 ``tl.hifloat8`` 输入的矩阵乘，累加和输出类型均为 FP32。",
+        ],
     },
     "triton.language.dot_scaled": {
         "constraints": [
@@ -511,6 +520,7 @@ CONSTRAINTS = {
     "triton.language.full": {
         "constraints": [
             "DataType: Ascend A2/A3 does not support uint16, uint32, uint64 (hardware limitation).",
+            "Ascend 950 支持使用 ``dtype=tl.hifloat8`` 创建非零维张量。",
         ],
         "example": "triton.language.full",
     },

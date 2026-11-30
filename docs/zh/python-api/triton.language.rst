@@ -17,6 +17,22 @@ Programming Model
     program_id
     num_programs
 
+HiFloat8
+--------
+
+``tl.hifloat8`` 是 Ascend 950（A5）支持的 8 位浮点类型。若 Host 侧用
+``torch.uint8`` 张量存放 HiFloat8 编码，可通过
+``triton.reinterpret(buf, tl.hifloat8)`` 将其传给 Triton kernel。
+``reinterpret`` 只改变存储的类型解释，不执行数值转换。
+
+* 使用 :func:`load` 和 :func:`store` 读写 HiFloat8 数据。
+* 使用 :func:`cast` 或 ``tensor.to()`` 转换数据类型，例如
+  ``x.to(tl.hifloat8, fp_downcast_rounding="hybrid")`` 和
+  ``x_hif8.to(tl.float32)``。转入时默认使用 RTA。
+* 使用 ``tl.full((256,), 1.0, tl.hifloat8)`` 创建 HiFloat8 向量。
+* 使用 ``tl.dot(a, b, out_dtype=tl.float32)`` 进行矩阵乘，两个输入均为
+  HiFloat8，累加和输出类型均为 FP32。
+
 Creation Ops
 ------------
 
